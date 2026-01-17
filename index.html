@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>KK Ai</title>
+
+  <meta name="theme-color" content="#0b0f18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="appBody locked">
+  <header class="appHeader">
+    <div class="titleRow">
+      <h1 class="appTitle" data-i18n="app.title">KK Ai</h1>
+
+      <div class="headerActions">
+        <!-- Kamera -->
+        <button id="btnStart" class="iconBtn camBtn" type="button" aria-label="Kamera">
+          <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h4l2-2h4l2 2h4v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="txt" data-i18n="btn.camera">Kamera</span>
+        </button>
+
+        <!-- Palet -->
+        <button id="btnPalette" class="iconBtn" type="button" aria-label="Palet" disabled>
+          <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3c5 0 9 3.5 9 8 0 2.6-1.5 4.6-3.5 5.9-1 .7-1.5 1.7-1.5 2.8 0 1.2-1 2.3-2.4 2.3H12c-5 0-9-3.5-9-8s4-11 9-11z"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="8" cy="11" r="1" fill="currentColor"/>
+            <circle cx="11" cy="8.5" r="1" fill="currentColor"/>
+            <circle cx="14" cy="11" r="1" fill="currentColor"/>
+          </svg>
+          <span class="txt" data-i18n="btn.palette">Palet</span>
+        </button>
+
+        <!-- Settings -->
+        <button id="btnSettings" class="iconBtn" type="button" aria-label="Pengaturan">
+          <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.2-2-3.4-2.2.8a8 8 0 0 0-1.7-1L15 3H9L8.5 6.2a8 8 0 0 0-1.7 1l-2.2-.8-2 3.4L4.6 11a7.9 7.9 0 0 0 0 2l-2 1.2 2 3.4 2.2-.8a8 8 0 0 0 1.7 1L9 21h6l.5-3.2a8 8 0 0 0 1.7-1l2.2.8 2-3.4z"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="txt" data-i18n="btn.settings">Setelan</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="subTitle" data-i18n="app.subtitle">
+      Kamera Krayon Asisten — bantu membuat line art dan rekomendasi warna berdasarkan krayonmu.
+    </p>
+
+    <div class="segmented" role="tablist" aria-label="Tampilan">
+      <button id="tabVideo" class="segBtn active" data-view="video" role="tab" aria-selected="true" data-i18n="tab.camera">Kamera</button>
+      <button id="tabPhoto" class="segBtn" data-view="photo" role="tab" aria-selected="false" disabled data-i18n="tab.photo">Foto</button>
+      <button id="tabLine" class="segBtn" data-view="line" role="tab" aria-selected="false" disabled data-i18n="tab.line">Line Art</button>
+      <button id="tabRecolor" class="segBtn" data-view="recolor" role="tab" aria-selected="false" disabled data-i18n="tab.color">Warna</button>
+    </div>
+  </header>
+
+  <main class="appMain">
+    <section class="stage" aria-label="Stage">
+      <div id="viewVideo" class="view active">
+        <div class="videoWrap">
+          <video id="video" autoplay playsinline></video>
+
+          <!-- floating switch camera -->
+          <button id="btnFlip" class="floatingBtn" type="button" aria-label="Tukar kamera" disabled>
+            <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h10l-2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 17H7l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 7v6a5 5 0 0 0 5 5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 17v-6a5 5 0 0 0-5-5H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="target"><div class="circle"></div></div>
+        </div>
+
+        <p class="hint centerHint" data-i18n="hint.scan">
+          Arahkan ujung krayon ke lingkaran, lalu tekan <b>Scan</b>.
+        </p>
+      </div>
+
+      <div id="viewPhoto" class="view">
+        <div class="canvasTitle" data-i18n="canvas.photo">Foto Objek</div>
+        <canvas id="cPhoto"></canvas>
+      </div>
+
+      <div id="viewLine" class="view">
+        <div class="canvasTitle" data-i18n="canvas.line">Line Art (untuk digambar)</div>
+        <canvas id="cLine"></canvas>
+      </div>
+
+      <div id="viewRecolor" class="view">
+        <div class="canvasTitle" data-i18n="canvas.color">Pratinjau warna krayon terdekat</div>
+        <canvas id="cRecolor"></canvas>
+      </div>
+
+      <div id="colorInfo" class="infoPill" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <nav class="bottomBar bottomBarTwo" aria-label="Aksi utama">
+    <button id="btnScan" class="barBtn primary" type="button" disabled>
+      <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span class="txt" data-i18n="btn.scan">Scan</span>
+    </button>
+
+    <button id="btnPhoto" class="barBtn primary" type="button" disabled>
+      <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h4l2-2h4l2 2h4v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 11l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span class="txt" data-i18n="btn.photo">Foto</span>
+    </button>
+  </nav>
+
+  <!-- Palette Sheet -->
+  <div id="paletteSheet" class="sheet" aria-hidden="true">
+    <div id="sheetOverlay" class="sheetOverlay"></div>
+    <div class="sheetPanel">
+      <div class="sheetHeader">
+        <div class="sheetTitle" data-i18n="palette.title">Palet Krayon</div>
+        <button id="btnClosePalette" class="sheetClose" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="sheetBody">
+        <p class="sheetHint" data-i18n="palette.hint">Tambahkan warna krayonmu. Aplikasi akan merekomendasikan warna terdekat.</p>
+        <div id="swatches" class="swatches"></div>
+        <div class="sheetActions">
+          <button id="btnReset" class="sheetBtn danger" type="button" data-i18n="palette.reset">Reset Palet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet -->
+  <div id="settingsSheet" class="sheet" aria-hidden="true">
+    <div id="settingsOverlay" class="sheetOverlay"></div>
+    <div class="sheetPanel">
+      <div class="sheetHeader">
+        <div class="sheetTitle" data-i18n="settings.title">Pengaturan</div>
+        <button id="btnCloseSettings" class="sheetClose" type="button" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="sheetBody">
+        <div class="formRow">
+          <label class="formLabel" for="langSelect" data-i18n="settings.language">Bahasa</label>
+          <select id="langSelect" class="select">
+            <option value="id">Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="formRow">
+          <div class="formLabel" data-i18n="settings.theme">Tema</div>
+          <div class="segmented segSmall" role="group" aria-label="Theme">
+            <button id="themeDark" class="segBtn active" type="button" data-theme="dark" data-i18n="settings.dark">Dark</button>
+            <button id="themeLight" class="segBtn" type="button" data-theme="light" data-i18n="settings.light">Light</button>
+          </div>
+        </div>
+
+        <p class="sheetHint" data-i18n="settings.note">
+          Perubahan disimpan di localStorage perangkat ini.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset -->
+  <div id="confirmModal" class="modal" hidden>
+    <div class="overlay"></div>
+    <div class="dialog">
+      <p id="confirmText"></p>
+      <div class="actions">
+        <button id="btnNo" type="button" data-i18n="modal.no">Tidak</button>
+        <button id="btnYes" class="danger" type="button" data-i18n="modal.yes">Ya, hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gate -->
+  <div id="entryGate" class="gate" aria-label="Aktifkan kamera untuk memulai">
+    <div class="gateCard" role="dialog" aria-modal="true">
+      <div class="gateTitle" data-i18n="gate.title">Aktifkan kamera dulu</div>
+      <div id="gateMsg" class="gateMsg" data-i18n="gate.msg">
+        Untuk masuk ke aplikasi, izinkan akses kamera lalu ketuk tombol di bawah.
+      </div>
+      <button id="btnGateStart" class="gateBtn" type="button">
+        <svg class="icoSvg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h4l2-2h4l2 2h4v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="txt" data-i18n="gate.btn">Aktifkan Kamera</span>
+      </button>
+      <small class="gateNote" data-i18n="gate.note">Catatan: izin kamera biasanya butuh <b>HTTPS</b> (atau localhost).</small>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

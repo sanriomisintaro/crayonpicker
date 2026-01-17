@@ -1,0 +1,11 @@
+{
+  "name": "KK Ai - Kamera Krayon Asisten",
+  "short_name": "KK Ai",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0b0f18",
+  "theme_color": "#0b0f18",
+  "description": "Kamera Krayon Asisten - scan warna krayon dan rekomendasi."
+ 
+}
