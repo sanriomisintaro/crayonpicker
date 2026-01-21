@@ -611,7 +611,7 @@ function scanColor() {
   const hex = rgbToHex(avg.r, avg.g, avg.b);
 
   addColorToPalette(hex);
-  openSheet(dom.paletteSheet);
+  //openSheet(dom.paletteSheet);
 }
 
 function adaptiveThreshold(lineImg) {
